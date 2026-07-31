@@ -92,25 +92,25 @@ aws_report_portal/
 │ ├── build.sh # Packages main.py + deps into build/lambda.zip
 │ ├── .env.example
 │ └── scripts/
-│ └── seed_dynamodb.py
+│     └── seed_dynamodb.py
 │
-└── client/ # Minimal static test client (raw Cognito API calls, no SDK)
-├── index.html
-├── app.js
-├── config.example.js
-└── README.md
+├── client/ # Minimal static test client (raw Cognito API calls, no SDK)
+│ ├── index.html
+│ ├── app.js
+│ ├── config.example.js
+│ └── README.md
 │
 ├── environments/dev/
 │ ├── main.tf # Composition root: modules, IAM policies
 │ ├── variables.tf
 │ └── terraform.tfvars.example
 │
-├── modules/
-│ ├── cognito/ # User pool — email/password auth
-│ ├── storage/ # S3 bucket for generated PDFs
-│ ├── dynamodb/ # Reports table
-│ ├── identity/ # Lambda execution role
-│ ├── lambda/ # Report generation + PDF rendering function
+└── modules/
+  ├── cognito/ # User pool — email/password auth
+  ├── storage/ # S3 bucket for generated PDFs
+  ├── dynamodb/ # Reports table
+  ├── identity/ # Lambda execution role
+  ├── lambda/ # Report generation + PDF rendering function
   └── apigateway/ # JWT validation + routing in front of Lambda
 
 ```
