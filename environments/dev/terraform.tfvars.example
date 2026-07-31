@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and fill real values.
+# terraform.tfvars must stay in .gitignore — never commit it.
+
+project_name = "reportportal"
+environment  = "dev"
+region       = "us-east-1"
+
+lambda_package_path = "../../app/build/lambda.zip"
+
+ses_sender_address = "payroll@example.com"
+
+client_origin = "http://localhost:5500"

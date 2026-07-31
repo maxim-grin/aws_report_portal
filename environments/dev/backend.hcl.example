@@ -1,0 +1,15 @@
+# Copy to backend.hcl (gitignored, never committed) and fill in your
+# values, then run:
+#   terraform init -backend-config=backend.hcl
+#
+# This lives outside terraform.tfvars deliberately — backend blocks can't
+# read variables at all (Terraform needs to know where state lives before
+# it's loaded any .tf files or variables), so this separate -backend-config
+# file is Terraform's actual mechanism for keeping backend values out of
+# version control.
+
+bucket         = "yourproject-tfstate" # must be globally unique
+key            = "report-portal-dev/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "yourproject-tfstate-lock"
+encrypt        = true

@@ -1,0 +1,4 @@
+# boto3 ships built into the Lambda python3.12 runtime already — not
+# listed here to keep the deployment package small. reportlab is the only
+# real dependency that needs bundling.
+reportlab==4.2.2
