@@ -84,19 +84,6 @@ sequenceDiagram
 ```
 
 aws_report_portal/
-├── environments/dev/
-│ ├── main.tf # Composition root: modules, IAM policies
-│ ├── variables.tf
-│ └── terraform.tfvars.example
-│
-├── modules/
-│ ├── cognito/ # User pool — email/password auth
-│ ├── storage/ # S3 bucket for generated PDFs
-│ ├── dynamodb/ # Reports table
-│ ├── identity/ # Lambda execution role
-│ ├── lambda/ # Report generation + PDF rendering function
-│ └── apigateway/ # JWT validation + routing in front of Lambda
-│
 ├── app/ # Lambda function code, deployed separately from infra
 │ ├── main.py # Handler: /reports/generate, /reports/send-report-email
 │ ├── dynamodb_client.py
@@ -112,6 +99,19 @@ aws_report_portal/
 ├── app.js
 ├── config.example.js
 └── README.md
+│
+├── environments/dev/
+│ ├── main.tf # Composition root: modules, IAM policies
+│ ├── variables.tf
+│ └── terraform.tfvars.example
+│
+├── modules/
+│ ├── cognito/ # User pool — email/password auth
+│ ├── storage/ # S3 bucket for generated PDFs
+│ ├── dynamodb/ # Reports table
+│ ├── identity/ # Lambda execution role
+│ ├── lambda/ # Report generation + PDF rendering function
+  └── apigateway/ # JWT validation + routing in front of Lambda
 
 ```
 
@@ -224,8 +224,7 @@ terraform plan
 terraform apply
 ```
 
-Requires an S3 bucket and DynamoDB lock table for remote state, created
-manually first:
+Requires an S3 bucket and DynamoDB lock table for remote state, created manually first:
 
 ```bash
 aws s3 mb s3://yourproject-tfstate --region us-east-1
@@ -236,9 +235,4 @@ aws dynamodb create-table \
   --billing-mode PAY_PER_REQUEST
 ```
 
-Update the `backend "s3"` block in `main.tf` with your bucket/table names
-before `terraform init`.
-
-```
-
-```
+`backend.hcl` must stay in `.gitignore`, alongside `terraform.tfvars`. The backend block in `main.tf` intentionally has no bucket name in it, since Terraform backend blocks can't reference variables at all.
